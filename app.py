@@ -1680,6 +1680,8 @@ def initialize_database():
                 "description": "TEXT",
                 "created_at": "TEXT",
             },
+            
+            
             "owner_preferences": {
                 "browser_enabled": "INTEGER DEFAULT 1",
                 "voice_enabled": "INTEGER DEFAULT 0",
