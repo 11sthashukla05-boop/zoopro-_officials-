@@ -1561,6 +1561,7 @@ def initialize_database():
         # Safe additive migrations for older database versions.
         # Existing rows and existing columns are preserved.
 
+       
         migrations = {
             "owners": {
                 "business_name": "TEXT",
@@ -1679,11 +1680,23 @@ def initialize_database():
                 "description": "TEXT",
                 "created_at": "TEXT",
             },
-
             "owner_preferences": {
                 "browser_enabled": "INTEGER DEFAULT 1",
                 "voice_enabled": "INTEGER DEFAULT 0",
             },
+            "business_settings": {
+                "delivery_enabled": "INTEGER DEFAULT 1",
+                "takeaway_enabled": "INTEGER DEFAULT 1",
+                "dine_in_enabled": "INTEGER DEFAULT 1",
+                "loyalty_enabled": "INTEGER DEFAULT 1",
+                "points_per_rupee": "INTEGER DEFAULT 1",
+            },
+            "login_attempts": {
+                "attempted_at": "TEXT",
+                "successful": "INTEGER DEFAULT 0",
+            },
+        }
+
 
             "login_attempts": {
                 "attempted_at": "TEXT",
