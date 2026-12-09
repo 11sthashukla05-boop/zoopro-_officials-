@@ -7887,9 +7887,11 @@ def public_store_qr(store_slug):
     )
 
 
-# Initialize public store links when the application loads.
-initialize_public_stores()
+# Initialize the main ZOOPRO database first.
+initialize_database()
 
+# Initialize public store links after database tables exist.
+initialize_public_stores()
 # ======================= END OF PART 8 =======================
 
 # ============================================================
