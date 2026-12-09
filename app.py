@@ -1670,18 +1670,6 @@ def initialize_database():
                 "is_read": "INTEGER DEFAULT 0",
                 "created_at": "TEXT",
             },
-            "owner_preferences": {
-                "browser_enabled": "INTEGER DEFAULT 1",
-            },
-            "login_attempts": {
-                "attempted_at": "TEXT",
-                "successful": "INTEGER DEFAULT 0",
-            },
-            
-                          
-        }
-
-
             "loyalty_transactions": {
                 "owner_id": "INTEGER",
                 "customer_id": "INTEGER",
