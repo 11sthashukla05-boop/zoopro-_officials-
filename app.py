@@ -1699,13 +1699,6 @@ def initialize_database():
             },
         }
 
-
-            "login_attempts": {
-                "attempted_at": "TEXT",
-                "successful": "INTEGER DEFAULT 0",
-            },
-        }
-
         for table_name, columns in migrations.items():
             ensure_database_columns(
                 connection, table_name, columns
