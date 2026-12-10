@@ -2784,6 +2784,7 @@ def get_owner_subscription(owner_id):
 # CHECK AND UPDATE SUBSCRIPTION STATUS
 # ------------------------------------------------------------
 
+
 def refresh_subscription_status(owner_id):
 
     if not owner_id:
@@ -2792,9 +2793,6 @@ def refresh_subscription_status(owner_id):
     connection = db()
 
     try:
-
-        connection.execute("BEGIN IMMEDIATE")
-
         subscription = connection.execute(
             """
             SELECT *
@@ -2805,10 +2803,10 @@ def refresh_subscription_status(owner_id):
         ).fetchone()
 
         if not subscription:
-            connection.rollback()
             return None
 
         now = current_time()
+        status = subscription["status"]
 
         end_date = parse_datetime(
             subscription["end_date"]
@@ -2818,57 +2816,54 @@ def refresh_subscription_status(owner_id):
             subscription["trial_end"]
         )
 
-        status = subscription["status"]
-
-        # --------------------------------------------
-        # TRIAL EXPIRY
-        # --------------------------------------------
+        expired = False
 
         if status == "trial":
-
             expiry = trial_end or end_date
-
-            if expiry and now >= expiry:
-
-                connection.execute(
-                    """
-                    UPDATE subscriptions
-                    SET status = 'expired',
-                        updated_at = ?
-                    WHERE owner_id = ?
-                    """,
-                    (
-                        now.isoformat(sep=" "),
-                        owner_id,
-                    ),
-                )
-
-                status = "expired"
-
-        # --------------------------------------------
-        # PAID SUBSCRIPTION EXPIRY
-        # --------------------------------------------
+            expired = bool(expiry and now >= expiry)
 
         elif status == "active":
+            expired = bool(end_date and now >= end_date)
 
-            if end_date and now >= end_date:
+        if expired:
+            cursor = connection.execute(
+                """
+                UPDATE subscriptions
+                SET status = 'expired',
+                    updated_at = ?
+                WHERE owner_id = ?
+                  AND status = ?
+                  AND end_date IS ?
+                  AND trial_end IS ?
+                """,
+                (
+                    now.isoformat(sep=" "),
+                    owner_id,
+                    status,
+                    subscription["end_date"],
+                    subscription["trial_end"],
+                ),
+            )
 
-                connection.execute(
+            connection.commit()
+
+            if cursor.rowcount:
+                status = "expired"
+            else:
+                # Another request may have renewed the subscription.
+                subscription = connection.execute(
                     """
-                    UPDATE subscriptions
-                    SET status = 'expired',
-                        updated_at = ?
+                    SELECT *
+                    FROM subscriptions
                     WHERE owner_id = ?
                     """,
-                    (
-                        now.isoformat(sep=" "),
-                        owner_id,
-                    ),
-                )
+                    (owner_id,),
+                ).fetchone()
 
-                status = "expired"
+                if not subscription:
+                    return None
 
-        connection.commit()
+                status = subscription["status"]
 
         return {
             "status": status,
@@ -2888,7 +2883,6 @@ def refresh_subscription_status(owner_id):
         }
 
     except Exception:
-
         connection.rollback()
 
         logger.exception(
@@ -2899,6 +2893,7 @@ def refresh_subscription_status(owner_id):
 
     finally:
         connection.close()
+
 
 
 # ------------------------------------------------------------
@@ -7227,8 +7222,13 @@ from flask import (
 # ------------------------------------------------------------
 
 def public_db():
-    connection = sqlite3.connect(str(DATABASE_PATH))
+    connection = sqlite3.connect(
+        str(DATABASE_PATH),
+        timeout=30,
+    )
     connection.row_factory = sqlite3.Row
+    connection.execute("PRAGMA busy_timeout = 30000")
+    connection.execute("PRAGMA foreign_keys = ON")
     return connection
 
 
