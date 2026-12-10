@@ -1561,7 +1561,7 @@ def initialize_database():
         # Safe additive migrations for older database versions.
         # Existing rows and existing columns are preserved.
 
-       
+
         migrations = {
             "owners": {
                 "business_name": "TEXT",
@@ -1590,10 +1590,13 @@ def initialize_database():
                 "stock_quantity": "INTEGER DEFAULT 0",
                 "low_stock_limit": "INTEGER DEFAULT 5",
                 "is_available": "INTEGER DEFAULT 1",
+                "is_active": "INTEGER DEFAULT 1",
                 "sku": "TEXT",
                 "barcode": "TEXT",
                 "food_type": "TEXT",
                 "menu_section": "TEXT",
+                "sizes": "TEXT",
+                "colours": "TEXT",
                 "preparation_time": "INTEGER",
                 "is_popular": "INTEGER DEFAULT 0",
                 "is_chef_special": "INTEGER DEFAULT 0",
@@ -1606,6 +1609,13 @@ def initialize_database():
                 "created_at": "TEXT",
                 "updated_at": "TEXT",
             },
+
+            "inventory_movements": {
+                "previous_quantity": "INTEGER DEFAULT 0",
+                "new_quantity": "INTEGER DEFAULT 0",
+                "note": "TEXT",
+            },
+
             "orders": {
                 "owner_id": "INTEGER",
                 "customer_id": "INTEGER",
@@ -1680,8 +1690,8 @@ def initialize_database():
                 "description": "TEXT",
                 "created_at": "TEXT",
             },
-            
-            
+
+
             "owner_preferences": {
                 "browser_enabled": "INTEGER DEFAULT 1",
                 "voice_enabled": "INTEGER DEFAULT 0",
@@ -5044,7 +5054,7 @@ def owner_dashboard():
     </div>
 
 
-    
+
     <!-- QUICK ACTIONS -->
 
     <div class="dashboard-panel">
@@ -5729,9 +5739,11 @@ def save_product_image(owner_id, uploaded_file):
             + ".jpg"
         )
 
+
         owner_folder = (
-            UPLOAD_FOLDER / str(owner_id)
+            PRODUCT_UPLOAD_DIR / str(owner_id)
         )
+
 
         owner_folder.mkdir(
             parents=True,
@@ -8441,7 +8453,7 @@ def public_checkout(store_slug):
         flash("This business is temporarily unable to accept orders.", "warning")
         return redirect(url_for("public_store", store_slug=store_slug))
 
-    
+
     restaurant = is_restaurant(owner["business_category"])
 
     business_settings = part14_get_business_settings(owner["id"])
@@ -8937,7 +8949,7 @@ def public_checkout(store_slug):
 # CUSTOMER ORDER TRACKING
 # ------------------------------------------------------------
 
-   
+
 # ------------------------------------------------------------
 # PART 15 — CUSTOMER ORDER TRACKING ROUTE
 # ------------------------------------------------------------
@@ -8995,7 +9007,7 @@ def public_order_tracking(tracking_token):
     finally:
         connection.close()
 
-   
+
 
 # ======================= END OF PART 9 =======================
 
@@ -13272,7 +13284,7 @@ def owner_business_settings():
                     owner_id,
                 ),
             )
-                
+
             settings_cursor = connection.execute(
                 """
                 UPDATE business_settings
@@ -13297,8 +13309,8 @@ def owner_business_settings():
                     owner_id,
                 ),
             )
-                             
-   
+
+
             if settings_cursor.rowcount == 0:
                 connection.execute(
                     """
@@ -13340,7 +13352,7 @@ def owner_business_settings():
                 url_for("owner_business_settings")
             )
 
-        
+
         settings_row = connection.execute(
             """
             SELECT
