@@ -1657,6 +1657,12 @@ def initialize_database():
                 "created_at": "TEXT",
                 "updated_at": "TEXT",
             },
+            "payment_requests": {
+                "plan_name": "TEXT",
+                "payment_method": "TEXT",
+                "owner_note": "TEXT",
+                "submitted_at": "TEXT",
+            },
             "subscriptions": {
                 "owner_id": "INTEGER",
                 "plan_key": "TEXT",
