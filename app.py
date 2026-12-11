@@ -382,9 +382,9 @@ def valid_phone(phone):
 
 def format_money(amount):
     try:
-        return f"â‚¹{float(amount):,.2f}"
+        return f"{chr(8377)}{float(amount):,.2f}"
     except (TypeError, ValueError):
-        return "â‚¹0.00"
+        return chr(8377) + "0.00"
 
 
 def safe_int(value, default=0):
@@ -4644,9 +4644,9 @@ def get_owner_dashboard_data(owner_id):
 def dashboard_money(value):
 
     try:
-        return "â‚¹{:,.2f}".format(float(value or 0))
+        return "{}{:,.2f}".format(chr(8377), float(value or 0))
     except (ValueError, TypeError):
-        return "â‚¹0.00"
+        return chr(8377) + "0.00"
 
 
 def dashboard_status_class(status):
@@ -5069,62 +5069,62 @@ def owner_dashboard():
         <div class="quick-actions">
 
             <a class="quick-action" href="/owner/products/add">
-                <strong>âž• Add Product</strong>
+                <strong>&#10133; Add Product</strong>
                 <p>Add new products and upload photos</p>
             </a>
 
             <a class="quick-action" href="/owner/products">
-                <strong>ðŸ“¦ Manage Products</strong>
+                <strong>&#128230; Manage Products</strong>
                 <p>Edit products, prices and inventory</p>
             </a>
 
             <a class="quick-action" href="/owner/orders">
-                <strong>ðŸ›’ Orders</strong>
+                <strong>&#128722; Orders</strong>
                 <p>Manage customer orders</p>
             </a>
 
             <a class="quick-action" href="/owner/reports">
-                <strong>ðŸ“Š Business Reports</strong>
+                <strong>&#128202; Business Reports</strong>
                 <p>View sales and business performance</p>
             </a>
 
             <a class="quick-action" href="/owner/ai-assistant">
-                <strong>ðŸ¤– AI Business Assistant</strong>
+                <strong>&#129302; AI Business Assistant</strong>
                 <p>Get AI-powered business assistance</p>
             </a>
 
             <a class="quick-action" href="/owner/customers">
-                <strong>ðŸ‘¥ Customers</strong>
+                <strong>&#128101; Customers</strong>
                 <p>View customer profiles and history</p>
             </a>
 
             <a class="quick-action" href="/owner/kitchen">
-                <strong>ðŸ³ Kitchen Display</strong>
+                <strong>&#127859; Kitchen Display</strong>
                 <p>Manage restaurant preparation</p>
             </a>
 
             <a class="quick-action" href="/owner/reviews">
-                <strong>â­ Customer Reviews</strong>
+                <strong>&#11088; Customer Reviews</strong>
                 <p>View customer feedback</p>
             </a>
 
             <a class="quick-action" href="/owner/business-settings">
-                <strong>âš™ï¸ Business Settings</strong>
+                <strong>&#9881; Business Settings</strong>
                 <p>Business QR, public store and profile</p>
             </a>
 
             <a class="quick-action" href="/owner/notifications">
-                <strong>ðŸ”” Notifications</strong>
+                <strong>&#128276; Notifications</strong>
                 <p>View business notifications</p>
             </a>
 
             <a class="quick-action" href="/owner/subscription">
-                <strong>ðŸ’³ Subscription</strong>
+                <strong>&#128179; Subscription</strong>
                 <p>Manage your plan</p>
             </a>
 
             <a class="quick-action" href="/owner/logout">
-                <strong>ðŸšª Logout</strong>
+                <strong>&#128682; Logout</strong>
                 <p>Securely leave dashboard</p>
             </a>
 
