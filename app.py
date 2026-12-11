@@ -7922,9 +7922,11 @@ def public_store_qr(store_slug):
         download_name=f"{store_slug}-qr.png"
     )
 
-
 # Initialize the main ZOOPRO database first.
 initialize_database()
+
+# Initialize the initial administrator account.
+initialize_admin_account()
 
 # Initialize public store links after database tables exist.
 initialize_public_stores()
