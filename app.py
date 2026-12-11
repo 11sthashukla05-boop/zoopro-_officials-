@@ -1,4 +1,4 @@
-
+﻿
 import os
 import re
 import json
@@ -382,9 +382,9 @@ def valid_phone(phone):
 
 def format_money(amount):
     try:
-        return f"₹{float(amount):,.2f}"
+        return f"â‚¹{float(amount):,.2f}"
     except (TypeError, ValueError):
-        return "₹0.00"
+        return "â‚¹0.00"
 
 
 def safe_int(value, default=0):
@@ -809,7 +809,7 @@ def home():
     <section class="grid">
 
         <div class="card">
-            <h3>📦 Inventory Management</h3>
+            <h3>ðŸ“¦ Inventory Management</h3>
             <p>
                 Products, stock tracking, low-stock alerts
                 and inventory history.
@@ -817,7 +817,7 @@ def home():
         </div>
 
         <div class="card">
-            <h3>📱 QR Ordering</h3>
+            <h3>ðŸ“± QR Ordering</h3>
             <p>
                 Give your customers a QR code to open
                 your own business store.
@@ -825,7 +825,7 @@ def home():
         </div>
 
         <div class="card">
-            <h3>🤖 AI Business Assistant</h3>
+            <h3>ðŸ¤– AI Business Assistant</h3>
             <p>
                 Get business insights and suggestions
                 using your own business data.
@@ -833,7 +833,7 @@ def home():
         </div>
 
         <div class="card">
-            <h3>🔔 Smart Notifications</h3>
+            <h3>ðŸ”” Smart Notifications</h3>
             <p>
                 Dashboard, sound, browser and voice
                 notifications for new orders.
@@ -841,7 +841,7 @@ def home():
         </div>
 
         <div class="card">
-            <h3>📊 Business Reports</h3>
+            <h3>ðŸ“Š Business Reports</h3>
             <p>
                 Track sales, orders, customers,
                 products and business performance.
@@ -849,7 +849,7 @@ def home():
         </div>
 
         <div class="card">
-            <h3>⭐ Customer Loyalty</h3>
+            <h3>â­ Customer Loyalty</h3>
             <p>
                 Reward customers with points
                 for eligible completed purchases.
@@ -857,7 +857,7 @@ def home():
         </div>
 
         <div class="card">
-            <h3>🍽️ Restaurant Management</h3>
+            <h3>ðŸ½ï¸ Restaurant Management</h3>
             <p>
                 Veg and Non-Veg menus, starters,
                 main courses, desserts and kitchen orders.
@@ -865,7 +865,7 @@ def home():
         </div>
 
         <div class="card">
-            <h3>🏪 Multiple Business Types</h3>
+            <h3>ðŸª Multiple Business Types</h3>
             <p>
                 Special tools for restaurants, grocery,
                 clothing, electronics and other businesses.
@@ -905,8 +905,8 @@ def health():
 # ============================================================
 
 # ============================================================
-# PART 2 — DATABASE SETUP AND INITIALIZATION
-# ZOOPRO — Your Business. Your Control.
+# PART 2 â€” DATABASE SETUP AND INITIALIZATION
+# ZOOPRO â€” Your Business. Your Control.
 # ============================================================
 
 import sqlite3
@@ -1639,6 +1639,7 @@ def initialize_database():
                 "payment_method": "TEXT",
                 "payment_status": "TEXT DEFAULT 'unpaid'",
                 "customer_note": "TEXT",
+                "estimated_arrival": "TEXT",
                 "owner_note": "TEXT",
                 "loyalty_points_earned": "INTEGER DEFAULT 0",
                 "loyalty_points_used": "INTEGER DEFAULT 0",
@@ -2247,7 +2248,7 @@ def owner_register():
         </p>
 
         <div class="info">
-            🎉 Get a 30-day free trial after registration.
+            ðŸŽ‰ Get a 30-day free trial after registration.
             No OTP or SMS verification is required.
         </div>
 
@@ -3180,7 +3181,7 @@ def owner_subscription():
 
 <div style="text-align:center; margin:15px 0;">
 
-    <p>Scan to pay ₹{{ plan.price }}</p>
+    <p>Scan to pay â‚¹{{ plan.price }}</p>
 
     <img
         src="{{ url_for('owner_payment_qr', plan_key=key) }}"
@@ -3198,7 +3199,7 @@ def owner_subscription():
 
 
                     <h2 style="color:#21d4fd;">
-                        ₹{{ plan.price }}
+                        â‚¹{{ plan.price }}
                     </h2>
 
                     <p>
@@ -3273,7 +3274,7 @@ def owner_subscription():
                     <strong>{{ item.plan_name }}</strong>
 
                     <p>
-                        Amount: ₹{{ item.amount }}
+                        Amount: â‚¹{{ item.amount }}
                     </p>
 
                     <p>
@@ -3986,7 +3987,7 @@ def admin_payments():
                 </p>
 
                 <p>
-                    Amount: ₹{{ item.amount }}
+                    Amount: â‚¹{{ item.amount }}
                 </p>
 
                 <p>
@@ -4643,9 +4644,9 @@ def get_owner_dashboard_data(owner_id):
 def dashboard_money(value):
 
     try:
-        return "₹{:,.2f}".format(float(value or 0))
+        return "â‚¹{:,.2f}".format(float(value or 0))
     except (ValueError, TypeError):
-        return "₹0.00"
+        return "â‚¹0.00"
 
 
 def dashboard_status_class(status):
@@ -5068,62 +5069,62 @@ def owner_dashboard():
         <div class="quick-actions">
 
             <a class="quick-action" href="/owner/products/add">
-                <strong>➕ Add Product</strong>
+                <strong>âž• Add Product</strong>
                 <p>Add new products and upload photos</p>
             </a>
 
             <a class="quick-action" href="/owner/products">
-                <strong>📦 Manage Products</strong>
+                <strong>ðŸ“¦ Manage Products</strong>
                 <p>Edit products, prices and inventory</p>
             </a>
 
             <a class="quick-action" href="/owner/orders">
-                <strong>🛒 Orders</strong>
+                <strong>ðŸ›’ Orders</strong>
                 <p>Manage customer orders</p>
             </a>
 
             <a class="quick-action" href="/owner/reports">
-                <strong>📊 Business Reports</strong>
+                <strong>ðŸ“Š Business Reports</strong>
                 <p>View sales and business performance</p>
             </a>
 
             <a class="quick-action" href="/owner/ai-assistant">
-                <strong>🤖 AI Business Assistant</strong>
+                <strong>ðŸ¤– AI Business Assistant</strong>
                 <p>Get AI-powered business assistance</p>
             </a>
 
             <a class="quick-action" href="/owner/customers">
-                <strong>👥 Customers</strong>
+                <strong>ðŸ‘¥ Customers</strong>
                 <p>View customer profiles and history</p>
             </a>
 
             <a class="quick-action" href="/owner/kitchen">
-                <strong>🍳 Kitchen Display</strong>
+                <strong>ðŸ³ Kitchen Display</strong>
                 <p>Manage restaurant preparation</p>
             </a>
 
             <a class="quick-action" href="/owner/reviews">
-                <strong>⭐ Customer Reviews</strong>
+                <strong>â­ Customer Reviews</strong>
                 <p>View customer feedback</p>
             </a>
 
             <a class="quick-action" href="/owner/business-settings">
-                <strong>⚙️ Business Settings</strong>
+                <strong>âš™ï¸ Business Settings</strong>
                 <p>Business QR, public store and profile</p>
             </a>
 
             <a class="quick-action" href="/owner/notifications">
-                <strong>🔔 Notifications</strong>
+                <strong>ðŸ”” Notifications</strong>
                 <p>View business notifications</p>
             </a>
 
             <a class="quick-action" href="/owner/subscription">
-                <strong>💳 Subscription</strong>
+                <strong>ðŸ’³ Subscription</strong>
                 <p>Manage your plan</p>
             </a>
 
             <a class="quick-action" href="/owner/logout">
-                <strong>🚪 Logout</strong>
+                <strong>ðŸšª Logout</strong>
                 <p>Securely leave dashboard</p>
             </a>
 
@@ -5955,7 +5956,7 @@ def owner_products():
                             </td>
 
                             <td>
-                                ₹{{ "%.2f"|format(product.price) }}
+                                â‚¹{{ "%.2f"|format(product.price) }}
                             </td>
 
                             <td>
@@ -6138,7 +6139,7 @@ def product_form_content(
 
             <br><br>
 
-            <label>Price (₹)</label>
+            <label>Price (â‚¹)</label>
 
             <input
                 type="number"
@@ -7210,7 +7211,7 @@ def owner_product_inventory(product_id):
 # ============================================================
 
 # ============================================================
-# PART 8 — PUBLIC BUSINESS STORES, RESTAURANT FILTERS AND QR
+# PART 8 â€” PUBLIC BUSINESS STORES, RESTAURANT FILTERS AND QR
 # ============================================================
 
 import re
@@ -7582,7 +7583,7 @@ PUBLIC_STORE_TEMPLATE = """
     <header class="header">
         <h1>{{ business_name }}</h1>
         <p class="muted">{{ business_category }}</p>
-        <p class="muted">Powered by ZOOPRO — Your Business. Your Control.</p>
+        <p class="muted">Powered by ZOOPRO â€” Your Business. Your Control.</p>
     </header>
 
     {% if is_restaurant %}
@@ -7684,7 +7685,7 @@ PUBLIC_STORE_TEMPLATE = """
                         <p class="muted">
                             {{ product.food_type or '' }}
                             {% if product.food_type and product.menu_section %}
-                                ·
+                                Â·
                             {% endif %}
                             {{ product.menu_section or '' }}
                         </p>
@@ -7693,7 +7694,7 @@ PUBLIC_STORE_TEMPLATE = """
                     {% endif %}
 
                     <p class="price">
-                        ₹{{ "%.2f"|format(product.product_price|float) }}
+                        â‚¹{{ "%.2f"|format(product.product_price|float) }}
                     </p>
 
                     {% if not product.is_available or not product.in_stock %}
@@ -7750,7 +7751,7 @@ PUBLIC_STORE_TEMPLATE = """
     </section>
 
     <div class="footer">
-        0% Zoopro commission · Powered by ZOOPRO
+        0% Zoopro commission Â· Powered by ZOOPRO
     </div>
 
 </div>
@@ -7936,7 +7937,7 @@ initialize_public_stores()
 # ======================= END OF PART 8 =======================
 
 # ============================================================
-# PART 9 — CART, CHECKOUT, COUPONS, LOYALTY AND ORDER TRACKING
+# PART 9 â€” CART, CHECKOUT, COUPONS, LOYALTY AND ORDER TRACKING
 # ============================================================
 
 from flask import session, request, redirect, url_for, render_template_string, flash, abort
@@ -8065,7 +8066,7 @@ def zoopro_cart_details(store_slug):
 
 
 def zoopro_money(value):
-    return f"₹{float(value or 0):,.2f}"
+    return f"â‚¹{float(value or 0):,.2f}"
 
 
 # ------------------------------------------------------------
@@ -8214,7 +8215,7 @@ a{color:#2563eb}
 </head>
 <body>
 <div class="wrap">
-<h1>{{ owner["business_name"] }} — Your Cart</h1>
+<h1>{{ owner["business_name"] }} â€” Your Cart</h1>
 <a href="{{ url_for('public_store', store_slug=store_slug) }}">Continue shopping</a>
 
 {% for item in items %}
@@ -8368,11 +8369,11 @@ button{padding:13px 20px;background:#2563eb;color:white;border:0;border-radius:9
 </head>
 <body>
 <div class="wrap">
-<h1>Checkout — {{ owner["business_name"] }}</h1>
+<h1>Checkout â€” {{ owner["business_name"] }}</h1>
 <div class="card">
 <h3>Order Summary</h3>
 {% for item in items %}
-<p>{{ item.name }} × {{ item.quantity }} — {{ money(item.line_total) }}</p>
+<p>{{ item.name }} Ã— {{ item.quantity }} â€” {{ money(item.line_total) }}</p>
 {% endfor %}
 <p class="total">Subtotal: {{ money(subtotal) }}</p>
 <p class="total">Discount: {{ money(discount) }}</p>
@@ -8416,7 +8417,7 @@ button{padding:13px 20px;background:#2563eb;color:white;border:0;border-radius:9
 
 <label>Loyalty points to redeem</label>
 <input name="loyalty_points" type="number" min="0" max="{{ available_points }}" value="0">
-<p>Available points: {{ available_points }} (1 point = ₹1)</p>
+<p>Available points: {{ available_points }} (1 point = â‚¹1)</p>
 
 <label>Order note (optional)</label>
 <textarea name="customer_note" maxlength="500"></textarea>
@@ -8744,6 +8745,22 @@ def public_checkout(store_slug):
                 order_number = f"{prefix}-{next_number:04d}"
                 tracking_token = secrets.token_urlsafe(32)
                 now = current_time_string()
+                try:
+                    estimated_minutes = int(
+                        business_settings.get(
+                            "estimated_arrival_minutes", 30
+                        )
+                    )
+                except (TypeError, ValueError):
+                    estimated_minutes = 30
+
+                estimated_minutes = max(
+                    5, min(estimated_minutes, 1440)
+                )
+
+                estimated_arrival = (
+                    f"{estimated_minutes} minutes"
+                )
 
                 cursor = connection.execute(
                     """
@@ -8753,13 +8770,13 @@ def public_checkout(store_slug):
                         customer_address, order_type, table_id,
                         subtotal, discount, delivery_charge, total_amount,
                         coupon_code, status, payment_method, payment_status,
-                        customer_note, loyalty_points_used,
-                        created_at, updated_at
+                        customer_note, estimated_arrival,
+                        loyalty_points_used, created_at, updated_at
                     )
                     VALUES (
                         ?, ?, ?, ?, ?, ?, ?, ?, ?, ?,
                         ?, ?, 0, ?, ?, 'pending', 'pay_business_directly',
-                        'unpaid', ?, ?, ?, ?
+                        'unpaid', ?, ?, ?, ?, ?
                     )
                     """,
                     (
@@ -8769,7 +8786,7 @@ def public_checkout(store_slug):
                         order_type, table_id, verified_subtotal,
                         round(discount + loyalty_discount, 2),
                         final_total, coupon_code or None, customer_note,
-                        requested_points, now, now
+                        estimated_arrival, requested_points, now, now
                     )
                 )
 
@@ -8898,8 +8915,8 @@ def public_checkout(store_slug):
                     (
                         owner["id"],
                         "New order received",
-                        f"{order_number} — {customer_name} — "
-                        f"{len(verified_items)} item(s) — "
+                        f"{order_number} â€” {customer_name} â€” "
+                        f"{len(verified_items)} item(s) â€” "
                         f"{zoopro_money(final_total)}",
                         order_id,
                         now
@@ -8962,8 +8979,106 @@ def public_checkout(store_slug):
 
 
 # ------------------------------------------------------------
-# PART 15 — CUSTOMER ORDER TRACKING ROUTE
+# PART 15 â€” CUSTOMER ORDER TRACKING ROUTE
 # ------------------------------------------------------------
+
+
+TRACKING_TEMPLATE = """
+<div class="card" style="max-width:700px;margin:30px auto;padding:24px;">
+
+    <h1 style="color:#16c79a;text-align:center;">
+        Congratulations!
+    </h1>
+
+    <h2 style="text-align:center;">
+        Your order has been placed!
+    </h2>
+
+    <p style="text-align:center;">
+        Thank you for ordering from {{ business_name }}.
+    </p>
+
+    <hr>
+
+    <h3>Order Details</h3>
+
+    <p>
+        <strong>Order Number:</strong>
+        {{ order.order_number }}
+    </p>
+
+    <p>
+        <strong>Order Status:</strong>
+        {{ order.status|replace('_', ' ')|title }}
+    </p>
+
+    <p>
+        <strong>Order Type:</strong>
+        {{ order.order_type }}
+    </p>
+
+    <p>
+        <strong>Total Amount:</strong>
+        {{ money(order.total_amount) }}
+    </p>
+
+    <div style="background:#123b43;padding:18px;border-radius:12px;margin-top:20px;">
+        <h3>Estimated Arrival</h3>
+        <p style="font-size:24px;font-weight:bold;">
+            {{ order.estimated_arrival or 'Not available' }}
+        </p>
+    </div>
+
+    <p style="margin-top:20px;">
+        Keep this page link to check your order status.
+    </p>
+
+    {% if order.status == 'completed' %}
+
+        {% if has_review %}
+
+            <p>Thank you! You have already reviewed this order.</p>
+
+        {% else %}
+
+            <hr>
+
+            <h3>Share Your Experience</h3>
+
+            <form method="POST"
+                  action="{{ url_for('public_submit_review', tracking_token=tracking_token) }}">
+
+                <input type="hidden"
+                       name="csrf_token"
+                       value="{{ csrf }}">
+
+                <label>Rating</label>
+
+                <select name="rating" required>
+                    <option value="">Select rating</option>
+                    <option value="5">5 - Excellent</option>
+                    <option value="4">4 - Very Good</option>
+                    <option value="3">3 - Good</option>
+                    <option value="2">2 - Fair</option>
+                    <option value="1">1 - Poor</option>
+                </select>
+
+                <label>Review (optional)</label>
+
+                <textarea name="review_text"
+                          maxlength="1000"
+                          placeholder="Share your feedback"></textarea>
+
+                <button type="submit">Submit Review</button>
+
+            </form>
+
+        {% endif %}
+
+    {% endif %}
+
+</div>
+"""
 
 @app.route("/track/<tracking_token>")
 def public_order_tracking(tracking_token):
@@ -9792,7 +9907,7 @@ def owner_order_action(order_id):
             "Order " + new_status.title(),
             (
                 str(order["order_number"])
-                + " — "
+                + " â€” "
                 + message
             ),
             order_id,
@@ -9878,7 +9993,7 @@ def owner_kitchen():
         connection.close()
 
     content = r"""
-    <h1>🍽️ Kitchen Display</h1>
+    <h1>ðŸ½ï¸ Kitchen Display</h1>
 
     <p style="color:#9fb4d1;">
         Restaurant orders waiting for preparation.
@@ -9903,7 +10018,7 @@ def owner_kitchen():
             {% for item in items_by_order[order.order_id] %}
                 <div style="padding:10px 0;border-bottom:1px solid #263d5e;">
                     <strong>{{ item.product_name }}</strong>
-                    × {{ item.quantity }}
+                    Ã— {{ item.quantity }}
 
                     {% if item.customization_details %}
                         <p>{{ item.customization_details }}</p>
@@ -11298,7 +11413,7 @@ def owner_reviews():
             </h3>
 
             <h2>
-                {{ '★' * review.rating }}{{ '☆' * (5 - review.rating) }}
+                {{ 'â˜…' * review.rating }}{{ 'â˜†' * (5 - review.rating) }}
             </h2>
 
             <p>{{ review.review_text or 'No written feedback.' }}</p>
@@ -11489,7 +11604,7 @@ def public_store_reviews(store_slug):
             <h3>{{ review.customer_name or 'Customer' }}</h3>
 
             <h2>
-                {{ '★' * review.rating }}{{ '☆' * (5 - review.rating) }}
+                {{ 'â˜…' * review.rating }}{{ 'â˜†' * (5 - review.rating) }}
             </h2>
 
             <p>{{ review.review_text or 'No written feedback.' }}</p>
@@ -12672,7 +12787,7 @@ def owner_ai_assistant():
                 id="aiMic"
                 onclick="startAIVoice()"
             >
-                🎤 Speak
+                ðŸŽ¤ Speak
             </button>
 
         </div>
@@ -13135,13 +13250,13 @@ BUSINESS DATA:
 # BUSINESS SETTINGS AND QR MANAGEMENT
 # ============================================================
 
-
 def part14_default_business_settings():
 
     return {
         "delivery_enabled": True,
         "takeaway_enabled": True,
         "dine_in_enabled": True,
+        "estimated_arrival_minutes": 30,
     }
 
 
@@ -13257,7 +13372,23 @@ def owner_business_settings():
                     url_for("owner_business_settings")
                 )
 
-            settings = {
+            try:
+                estimated_arrival_minutes = int(
+                    request.form.get("estimated_arrival_minutes", "30")
+                )
+            except (TypeError, ValueError):
+                estimated_arrival_minutes = 30
+
+            if not 5 <= estimated_arrival_minutes <= 1440:
+                flash(
+                    "Estimated arrival time must be between 5 and 1440 minutes.",
+                    "warning",
+                )
+                return redirect(url_for("owner_business_settings"))
+
+            settings = part14_get_business_settings(owner_id)
+
+            settings.update({
                 "delivery_enabled": (
                     request.form.get("delivery_enabled") == "on"
                 ),
@@ -13267,7 +13398,8 @@ def owner_business_settings():
                 "dine_in_enabled": (
                     request.form.get("dine_in_enabled") == "on"
                 ),
-            }
+                "estimated_arrival_minutes": estimated_arrival_minutes,
+            })
 
             now = current_time_string()
 
@@ -13300,6 +13432,7 @@ def owner_business_settings():
                 """
                 UPDATE business_settings
                 SET
+                    settings_json = ?,
                     business_description = ?,
                     business_address = ?,
                     business_phone = ?,
@@ -13310,6 +13443,7 @@ def owner_business_settings():
                 WHERE owner_id = ?
                 """,
                 (
+                    json.dumps(settings),
                     business_description,
                     business_address,
                     phone or None,
@@ -13327,6 +13461,7 @@ def owner_business_settings():
                     """
                     INSERT INTO business_settings (
                         owner_id,
+                        settings_json,
                         business_description,
                         business_address,
                         business_phone,
@@ -13336,10 +13471,11 @@ def owner_business_settings():
                         created_at,
                         updated_at
                     )
-                    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+                    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
                     """,
                     (
                         owner_id,
+                        json.dumps(settings),
                         business_description,
                         business_address,
                         phone or None,
@@ -13380,7 +13516,7 @@ def owner_business_settings():
     finally:
         connection.close()
 
-    settings = part14_default_business_settings()
+    settings = part14_get_business_settings(owner_id)
 
     if settings_row:
         settings["delivery_enabled"] = bool(
@@ -13511,6 +13647,27 @@ def owner_business_settings():
                 name="business_address"
                 maxlength="500"
             >{{ owner.business_address or '' }}</textarea>
+
+        </section>
+        <section class="settings-panel">
+
+            <h2>Estimated Customer Arrival</h2>
+
+            <p>
+                Set the estimated time customers should expect
+                their order to arrive.
+            </p>
+
+            <label>Estimated arrival time (minutes)</label>
+
+            <input
+                type="number"
+                name="estimated_arrival_minutes"
+                min="5"
+                max="1440"
+                required
+                value="{{ settings.estimated_arrival_minutes }}"
+            >
 
         </section>
 
@@ -13659,7 +13816,7 @@ def owner_business_settings():
 # ============================================================
 
 # ============================================================
-# PART 15 — ZOOPRO FINAL INTEGRATION CHECKER
+# PART 15 â€” ZOOPRO FINAL INTEGRATION CHECKER
 # ============================================================
 
 def part15_final_integration_check():
@@ -13747,7 +13904,7 @@ def part15_integration_health():
     return result, status_code
 
 # ============================================================
-# PART 15 — ZOOPRO FINAL INTEGRATION CHECKER
+# PART 15 â€” ZOOPRO FINAL INTEGRATION CHECKER
 # ============================================================
 
 def part15_final_integration_check():
