@@ -1563,6 +1563,9 @@ def initialize_database():
 
 
         migrations = {
+            "admin_accounts": {
+                "last_login": "TEXT",
+            },
             "owners": {
                 "business_name": "TEXT",
                 "business_category": "TEXT",
