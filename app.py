@@ -2248,7 +2248,7 @@ def owner_register():
         </p>
 
         <div class="info">
-            ðŸŽ‰ Get a 30-day free trial after registration.
+            &#127881; Get a 30-day free trial after registration.
             No OTP or SMS verification is required.
         </div>
 
