@@ -3181,7 +3181,7 @@ def owner_subscription():
 
 <div style="text-align:center; margin:15px 0;">
 
-    <p>Scan to pay â‚¹{{ plan.price }}</p>
+    <p>Scan to pay &#8377;{{ plan.price }}</p>
 
     <img
         src="{{ url_for('owner_payment_qr', plan_key=key) }}"
@@ -3199,7 +3199,7 @@ def owner_subscription():
 
 
                     <h2 style="color:#21d4fd;">
-                        â‚¹{{ plan.price }}
+                        &#8377;{{ plan.price }}
                     </h2>
 
                     <p>
