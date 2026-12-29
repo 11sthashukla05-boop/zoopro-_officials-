@@ -809,7 +809,7 @@ def home():
     <section class="grid">
 
         <div class="card">
-            <h3>ðŸ“¦ Inventory Management</h3>
+            <h3>&#128230; Inventory Management</h3>
             <p>
                 Products, stock tracking, low-stock alerts
                 and inventory history.
@@ -817,7 +817,7 @@ def home():
         </div>
 
         <div class="card">
-            <h3>ðŸ“± QR Ordering</h3>
+            <h3>&#128241; QR Ordering</h3>
             <p>
                 Give your customers a QR code to open
                 your own business store.
@@ -825,7 +825,7 @@ def home():
         </div>
 
         <div class="card">
-            <h3>ðŸ¤– AI Business Assistant</h3>
+            <h3>&#129302; AI Business Assistant</h3>
             <p>
                 Get business insights and suggestions
                 using your own business data.
@@ -833,7 +833,7 @@ def home():
         </div>
 
         <div class="card">
-            <h3>ðŸ”” Smart Notifications</h3>
+            <h3>&#128276; Smart Notifications</h3>
             <p>
                 Dashboard, sound, browser and voice
                 notifications for new orders.
@@ -841,7 +841,7 @@ def home():
         </div>
 
         <div class="card">
-            <h3>ðŸ“Š Business Reports</h3>
+            <h3>&#128202; Business Reports</h3>
             <p>
                 Track sales, orders, customers,
                 products and business performance.
@@ -849,7 +849,7 @@ def home():
         </div>
 
         <div class="card">
-            <h3>â­ Customer Loyalty</h3>
+            <h3>&#11088; Customer Loyalty</h3>
             <p>
                 Reward customers with points
                 for eligible completed purchases.
@@ -857,7 +857,7 @@ def home():
         </div>
 
         <div class="card">
-            <h3>ðŸ½ï¸ Restaurant Management</h3>
+            <h3>&#127869;&#65039; Restaurant Management</h3>
             <p>
                 Veg and Non-Veg menus, starters,
                 main courses, desserts and kitchen orders.
@@ -865,7 +865,7 @@ def home():
         </div>
 
         <div class="card">
-            <h3>ðŸª Multiple Business Types</h3>
+            <h3>&#127978; Multiple Business Types</h3>
             <p>
                 Special tools for restaurants, grocery,
                 clothing, electronics and other businesses.
